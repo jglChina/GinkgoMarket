@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成电银杏市场 - Logo 方案预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      background: #f5f7fa;
+      color: #303133;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: #909399; font-size: 13px; margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1080px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #ebeef5;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 16px; margin: 0 0 4px; }
+    .card p { font-size: 13px; color: #909399; margin: 0 0 18px; line-height: 1.6; }
+    .showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 24px;
+      min-height: 240px;
+    }
+    .showcase.dark { background: #1f2733; }
+    .showcase img.big { width: 190px; height: 190px; }
+    .showcase img.horiz { width: 360px; max-width: 100%; }
+    .sizes { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .sizes img { display: block; border-radius: 50%; background: #fff; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #b8860b;
+      background: #fff8e7;
+      border: 1px solid #f5e1a4;
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>成电银杏市场 · Logo 方案预览</h1>
+  <div class="sub">四个方案均为矢量 SVG，可无损放大；右侧小图模拟 favicon 在 32px 下的效果。挑好告诉我，我再接入网站。</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>方案 A · 银杏叶徽章 <span class="tag">推荐做 favicon</span></h2>
+      <p>深绿圆底 + 金色银杏扇面 + 浅金描边，印章感强，辨识度高。</p>
+      <div class="showcase">
+        <img class="big" src="./logo-badge.svg" alt="银杏叶徽章" />
+        <div class="sizes">
+          <img src="./logo-badge.svg" width="64" height="64" alt="64px 预览" />
+          <img src="./logo-badge.svg" width="32" height="32" alt="32px 预览" />
+          <img src="./logo-badge.svg" width="16" height="16" alt="16px 预览" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>方案 B · 银杏叶购物袋 <span class="tag">推荐做导航图标</span></h2>
+      <p>金色银杏叶放进墨绿购物袋，直接点出"校园交易市场"属性，扁平简洁。</p>
+      <div class="showcase">
+        <img class="big" src="./logo-flat.svg" alt="银杏叶购物袋" />
+        <div class="sizes">
+          <img src="./logo-flat.svg" width="64" height="64" alt="64px 预览" />
+          <img src="./logo-flat.svg" width="32" height="32" alt="32px 预览" />
+          <img src="./logo-flat.svg" width="16" height="16" alt="16px 预览" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>方案 C · 银杏扇 + 书本 <span class="tag">推荐做登录页 / 宣传图</span></h2>
+      <p>米白底 + 藏青外环，银杏叶与打开的书本剪影组合，校园气质与诚信交易寓意兼有。</p>
+      <div class="showcase">
+        <img class="big" src="./logo-campus.svg" alt="银杏扇与书本" />
+        <div class="sizes">
+          <img src="./logo-campus.svg" width="64" height="64" alt="64px 预览" />
+          <img src="./logo-campus.svg" width="32" height="32" alt="32px 预览" />
+          <img src="./logo-campus.svg" width="16" height="16" alt="16px 预览" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>方案 D · 横版文字标 <span class="tag">推荐做顶部栏 Logo</span></h2>
+      <p>图标 + 站名 + 英文副标，透明底，可直接替换顶部栏的纯文字。</p>
+      <div class="showcase">
+        <img class="horiz" src="./logo-horizontal.svg" alt="横版文字标" />
+      </div>
+      <div class="showcase dark" style="margin-top: 14px; min-height: 120px;">
+        <img class="horiz" src="./logo-horizontal.svg" alt="深色背景预览" style="width: 300px;" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>

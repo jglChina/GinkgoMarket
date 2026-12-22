@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="112" viewBox="0 0 430 112">
+  <!-- 方案 D：横版文字标（左侧图标直接使用网站 favicon = 方案 C 银杏扇+书本） -->
+
+  <!-- 把 512×512 的方案 C 图标缩放到 104×104 放在左侧 -->
+  <g transform="translate(4 4) scale(0.203125)">
+    <!-- 米白圆形底 -->
+    <circle cx="256" cy="256" r="240" fill="#FFF8E7"/>
+    <!-- 藏青外环 -->
+    <circle cx="256" cy="256" r="228" fill="none" stroke="#1E3A5F" stroke-width="14"/>
+
+    <!-- 银杏叶 -->
+    <g transform="translate(256 210) scale(0.82) translate(-256 -225)">
+      <line x1="256" y1="356" x2="256" y2="392" stroke="#B45309" stroke-width="10" stroke-linecap="round"/>
+      <path d="M256 358
+               C232 330 170 300 132 256
+               C96 214 78 158 92 122
+               C104 92 142 92 180 108
+               C212 121 238 142 246 160
+               L256 175
+               L266 160
+               C274 142 300 121 332 108
+               C370 92 408 92 420 122
+               C434 158 416 214 380 256
+               C342 300 280 330 256 358 Z"
+            fill="#F5B82E"/>
+      <g stroke="#1E3A5F" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round">
+        <line x1="256" y1="350" x2="128" y2="185"/>
+        <line x1="256" y1="350" x2="168" y2="145"/>
+        <line x1="256" y1="350" x2="212" y2="128"/>
+        <line x1="256" y1="350" x2="256" y2="200"/>
+        <line x1="256" y1="350" x2="300" y2="128"/>
+        <line x1="256" y1="350" x2="344" y2="145"/>
+        <line x1="256" y1="350" x2="384" y2="185"/>
+      </g>
+    </g>
+
+    <!-- 打开的书本 -->
+    <g fill="#1E3A5F">
+      <path d="M138 388 C176 374 220 376 256 392 L256 428 C220 412 176 410 138 424 Z"/>
+      <path d="M374 388 C336 374 292 376 256 392 L256 428 C292 412 336 410 374 424 Z"/>
+    </g>
+    <!-- 书脊 -->
+    <line x1="256" y1="392" x2="256" y2="430" stroke="#F5B82E" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- 两侧点缀 -->
+    <circle cx="150" cy="300" r="5" fill="#F5B82E"/>
+    <circle cx="362" cy="300" r="5" fill="#F5B82E"/>
+  </g>
+
+  <!-- 站名 -->
+  <text x="126" y="60"
+        font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Source Han Sans SC','Noto Sans SC',sans-serif"
+        font-size="46" font-weight="700" fill="#14532D">成电银杏市场</text>
+  <!-- 英文副标 -->
+  <text x="128" y="90"
+        font-family="Arial,Helvetica,sans-serif"
+        font-size="15" letter-spacing="3" fill="#B8860B">UESTC GINKGO MARKET</text>
+</svg>

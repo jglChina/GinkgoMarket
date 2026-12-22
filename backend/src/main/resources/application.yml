@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: GinkgoMarket
+
+  # 数据源配置：Spring Boot 靠这四项连上你的 MySQL
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 参数逐个说明：
+    #  useUnicode + characterEncoding=utf8 —— 防止中文乱码
+    #  serverTimezone=Asia/Shanghai       —— 时区对齐，否则时间会差 8 小时
+    #  useSSL=false                       —— 本地开发不需要 SSL
+    #  allowPublicKeyRetrieval=true       —— MySQL 8.4+/9.x 默认 caching_sha2_password 认证，
+    #                                        不加这个会报 "Public Key Retrieval is not allowed"
+    # 生产环境通过环境变量 DB_URL / DB_USERNAME / DB_PASSWORD 覆盖，冒号后是本地开发默认值
+    url: ${DB_URL:jdbc:mysql://localhost:3306/GinkgoMarket?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    # 文件上传大小限制
+    servlet:
+      multipart:
+        max-file-size: 5MB       # 单个文件最大 5MB
+        max-request-size: 20MB   # 单次请求最大 20MB
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 数据库字段 create_time 自动映射到 Java 属性 createTime（下划线转驼峰）
+    map-underscore-to-camel-case: true
+    # 控制台打印执行的 SQL，学习阶段必备；生产环境设 MYBATIS_LOG_IMPL=org.apache.ibatis.logging.nologging.NoLoggingImpl 关闭
+    log-impl: ${MYBATIS_LOG_IMPL:org.apache.ibatis.logging.stdout.StdOutImpl}
+  global-config:
+    db-config:
+      # 主键策略：使用数据库自增
+      id-type: auto
+      # 全局逻辑删除：查询自动带 deleted=0，删除只改标记不真删
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      # JWT 配置
+jwt:
+   # 签名密钥 —— 相当于服务器的公章，绝对不能泄露
+   # 现在写死在配置里是为了演示，真实项目会放进环境变量或配置中心
+   secret: ${JWT_SECRET:GinkgoMarket-jwt-secret-key-please-change-in-production-2026}
+   # 有效期，单位是毫秒，604800000 = 7 天
+   expire: 604800000
+
+# 图片保存目录，必须用正斜杠，结尾的斜杠不能少
+file:
+   # 生产环境改成服务器目录，例如 /www/ginkgomarket/upload/
+   upload-path: ${FILE_UPLOAD_PATH:D:/NewD/Document/DevelopDocument/project1/upload/}

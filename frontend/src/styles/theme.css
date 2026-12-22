@@ -1,0 +1,214 @@
+/* ============================================================
+   成电银杏市场 - 全局主题样式
+   1. 品牌色（墨绿 + 银杏金）覆盖 Element Plus 主色
+   2. 全局动画、卡片/按钮/表格/输入框/弹窗 统一圆角阴影与过渡
+   ============================================================ */
+
+:root {
+  /* 品牌色：墨绿 + 银杏金 */
+  --brand-green: #14532D;
+  --brand-green-light: #1c6b43;
+  --brand-gold: #B8860B;
+  --brand-amber: #F5B82E;
+  --brand-shadow: 0 8px 26px rgba(20, 83, 45, 0.09);
+
+  /* 覆盖 Element Plus 主色为墨绿 */
+  --el-color-primary: #14532D;
+  --el-color-primary-light-3: #2f7a50;
+  --el-color-primary-light-5: #4f9c70;
+  --el-color-primary-light-7: #9cc7b0;
+  --el-color-primary-light-8: #c2dfd0;
+  --el-color-primary-light-9: #e7f4ee;
+  --el-color-primary-dark-2: #0e3f22;
+}
+
+/* 页面整体底色：顶部带一点清新的浅绿过渡 */
+body {
+  background: linear-gradient(180deg, #f1faf5 0%, #f5f7fa 360px) fixed !important;
+  color: #303133;
+}
+
+/* 文本选中颜色 */
+::selection {
+  background: rgba(245, 184, 46, 0.35);
+}
+
+/* 页面进入动画：各页面最外层容器自动淡入上移 */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.detail-page,
+.seller-page,
+.orders-page,
+.favorites-page,
+.messages-page,
+.publish-page,
+.my-products-page,
+.dashboard,
+.admin-products,
+.admin-users,
+.admin-orders {
+  animation: pageIn 0.4s ease backwards;
+}
+
+/* 通用渐变文字工具类 */
+.gradient-text {
+  background: linear-gradient(90deg, #14532D 0%, #B8860B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #14532D;
+}
+
+/* 通用卡片：圆角 + 柔和阴影 */
+.el-card {
+  border-radius: 14px;
+  border: 1px solid rgba(20, 83, 45, 0.06);
+  box-shadow: 0 6px 20px rgba(20, 83, 45, 0.06);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.el-card:hover {
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.1);
+}
+
+/* 普通按钮：圆角 + 悬浮轻微上移 */
+.el-button {
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+.el-button:not(.is-link):not(.is-text):not(.is-disabled):hover {
+  transform: translateY(-1px);
+}
+.el-button:not(.is-link):not(.is-text):not(.is-disabled):active {
+  transform: translateY(0);
+}
+
+/* 主按钮：墨绿渐变 + 阴影（排除 plain 朴素按钮，避免深底绿字看不清） */
+.el-button--primary:not(.is-link):not(.is-text):not(.is-disabled):not(.is-plain) {
+  background: linear-gradient(135deg, #1c6b43 0%, #14532D 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(20, 83, 45, 0.25);
+}
+.el-button--primary:not(.is-link):not(.is-text):not(.is-disabled):not(.is-plain):hover {
+  background: linear-gradient(135deg, #238552 0%, #1a6a3b 100%);
+  box-shadow: 0 8px 18px rgba(20, 83, 45, 0.35);
+}
+/* plain 主按钮：浅绿底 + 墨绿字，悬浮反色 */
+.el-button--primary.is-plain {
+  background: #e7f4ee;
+  border-color: #9cc7b0;
+  color: #14532D;
+}
+.el-button--primary.is-plain:hover {
+  background: #14532D;
+  border-color: #14532D;
+  color: #fff;
+}
+
+/* 主色链接按钮悬浮色 */
+.el-button.is-link.el-button--primary:hover {
+  color: #B8860B;
+}
+
+/* 输入框 / 文本域 / 下拉框：统一圆角 */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 10px !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px #14532D inset, 0 2px 10px rgba(20, 83, 45, 0.12) !important;
+}
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px #14532D inset, 0 2px 10px rgba(20, 83, 45, 0.12) !important;
+}
+
+/* 单选按钮组：选中态用墨绿渐变 */
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: linear-gradient(135deg, #1c6b43 0%, #14532D 100%) !important;
+  border-color: #14532D !important;
+  box-shadow: -1px 0 0 0 #14532D;
+}
+
+/* 表格：表头浅绿底 + 墨绿字，行悬浮浅绿 */
+.el-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.el-table th.el-table__cell {
+  background: #f2faf6 !important;
+  color: #14532D;
+  font-weight: 600;
+}
+.el-table__body tr:hover > td.el-table__cell {
+  background: #f6fcf9 !important;
+}
+
+/* 弹窗：大圆角 + 柔和阴影 */
+.el-dialog {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(20, 83, 45, 0.18);
+}
+.el-dialog__header {
+  margin-right: 0;
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.el-dialog__title {
+  font-weight: 700;
+  background: linear-gradient(90deg, #14532D 0%, #B8860B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #14532D;
+}
+.el-dialog__body {
+  padding: 18px 22px;
+}
+.el-dialog__footer {
+  padding: 10px 22px 18px;
+}
+
+/* 标签：轻微圆角 */
+.el-tag {
+  border-radius: 6px;
+}
+
+/* 消息提示：圆角阴影 */
+.el-message {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.12);
+}
+
+/* 下拉菜单圆角 */
+.el-dropdown-menu,
+.el-select-dropdown {
+  border-radius: 10px;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 83, 45, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 83, 45, 0.4);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

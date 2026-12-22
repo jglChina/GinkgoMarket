@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- 方案 B：银杏叶 + 购物袋（扁平图形） -->
+  <!-- 袋提手 -->
+  <path d="M188 214 C188 104 324 104 324 214" fill="none" stroke="#F4B942" stroke-width="20" stroke-linecap="round"/>
+  <!-- 袋身 -->
+  <rect x="116" y="204" width="280" height="238" rx="30" fill="#1E4D3B"/>
+  <!-- 袋口折边 -->
+  <rect x="116" y="204" width="280" height="36" rx="18" fill="#276448"/>
+  <!-- 银杏叶（缩小后放在袋身中间） -->
+  <g transform="translate(256 338) scale(0.5) translate(-256 -225)">
+    <line x1="256" y1="356" x2="256" y2="392" stroke="#B45309" stroke-width="10" stroke-linecap="round"/>
+    <path d="M256 358
+             C232 330 170 300 132 256
+             C96 214 78 158 92 122
+             C104 92 142 92 180 108
+             C212 121 238 142 246 160
+             L256 175
+             L266 160
+             C274 142 300 121 332 108
+             C370 92 408 92 420 122
+             C434 158 416 214 380 256
+             C342 300 280 330 256 358 Z"
+          fill="#F4B942"/>
+    <g stroke="#14532D" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round">
+      <line x1="256" y1="350" x2="128" y2="185"/>
+      <line x1="256" y1="350" x2="168" y2="145"/>
+      <line x1="256" y1="350" x2="212" y2="128"/>
+      <line x1="256" y1="350" x2="256" y2="200"/>
+      <line x1="256" y1="350" x2="300" y2="128"/>
+      <line x1="256" y1="350" x2="344" y2="145"/>
+      <line x1="256" y1="350" x2="384" y2="185"/>
+    </g>
+  </g>
+</svg>
